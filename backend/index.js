@@ -1,27 +1,31 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
-import connect_db from "./db.js";
-import testRouter from "./router/testRouter.js";
 
-// Load environment variables
+// LOADING ENVIORNMENTAL VARIABLES
 dotenv.config();
 
+// CONFIGURING ENVIORNMENTAL VARIABLES
+const PORT = process.env.PORT || 8000;
+const DB_URL=process.env.DB_URL || "mongodb://localhost:27017/weekTwo";
+
+
+
+// SETTING UP SERVER
 const server = express();
-
-// Middleware to parse JSON
 server.use(express.json());
-
-// Enable CORS for all origins
 server.use(cors({ origin: "*" }));
 
-// Connect to MongoDB
-connect_db(process.env.DB_URL);
+// CONNECTING TO DATA_BASE
+import connectDB from "./connectDB.js";
+const connection = connectDB(DB_URL);
+console.log(connection);
 
-// Register application routes
-server.use(testRouter);
+// REGESTER ROUTES
+import userRouter from "./Router/userRouter.js";
+server.use("/user", userRouter);
 
-// Start server on port 8000
-server.listen(process.env.PORT, () => {
+// STARTING SERVER
+server.listen(PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);
 });
