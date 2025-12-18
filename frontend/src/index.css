@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+* {
+  /* outline: 0.1px solid rgb(105, 251, 83); */
+  box-sizing: border-box;
+}
+
+/* task cards pop in animation --------------------------------- */
+
+.pop-in {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.01); /* pop bigger */
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.95); /* bounce back a bit smaller */
+  }
+  100% {
+    transform: scale(1); /* settle at normal size */
+  }
+}
+
+/* color palette ---------------------------------- */
+:root {
+  /* Backgrounds */
+  --bg-main: #c4eef2; /* app background */
+  --bg-surface: #ffffff; /* cards, modals */
+  --bg-muted: #eaf7f9; /* subtle sections */
+
+  /* Brand / Primary */
+  --color-primary: #025159; /* main buttons, CTAs */
+  --color-secondary: #3e848c; /* secondary actions */
+
+  /* Accents */
+  --color-accent: #a67458; /* highlights, badges */
+
+  /* States */
+  --color-success: #3e848c; /* success */
+  --color-danger: #c44536; /* error (contrast-safe) */
+  --color-warning: #e3b04b; /* warning */
+
+  /* Text */
+  --text-primary: #022b2e; /* near-black teal */
+  --text-secondary: #4b7c80; /* muted text */
+  --text-inverse: #ffffff; /* on dark backgrounds */
+
+  /* Borders & Lines */
+  --border-default: #7ab8bf;
+
+  /* Shadows */
+  --shadow-soft: 0 14px 32px rgba(2, 81, 89, 0.18);
+}
+
